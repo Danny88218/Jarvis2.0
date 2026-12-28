@@ -33,6 +33,7 @@ function say(text, link) {
   speaking = true;
   try { rec.abort(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(text);
+          systemInstruction: {parts: [{text: 'You are Jarvis, a calm, witty British butler-style AI. Call the user sir. Answer in one to three short, plain sentences with no formatting.'}]},
   u.onend = u.onerror = () => { speaking = false; listen(); };
   speechSynthesis.speak(u);
 }
