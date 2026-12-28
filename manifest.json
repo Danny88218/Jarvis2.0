@@ -1,13 +1,15 @@
 {
-  "name": "Jarvis",
-  "short_name": "Jarvis",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#081a2b",
-  "theme_color": "#081a2b",
-  "icons": [{
-    "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Crect width='512' height='512' fill='%23081a2b'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%234fd1ff' stroke-width='36'/%3E%3Ccircle cx='256' cy='256' r='70' fill='%234fd1ff'/%3E%3C/svg%3E",
-    "sizes": "any",
-    "type": "image/svg+xml"
-  }]
+ "name": "Jarvis",
+ "short_name": "Jarvis",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#081a2b",
+ "theme_color": "#081a2b",
+ "icons": [
+  {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAQMAAABoEv5EAAAABlBMVEUIGitP0f/asE2QAAACfklEQVR42u1Wy3HcMAx9pDW2DpmsOpBKSAdWOkkJ6SBMBy7BnUQlpAQd9xaNJwfGoxVyEAkC5MqrnJLJCIddShAe8QeAgw466F8hIvFg07EFfHq645P5AVRmKIFORETTFajPAPC+hDLfAMCUWA9ERERjcUW7Mnxxx6f1756h2brshc2VGDJGFRldxqgBfLUAmkypR6IJOBHNmUQPPAEvyqvB5XMQ1O9N8N+JyCkoC3wHgJ9An3sqQo5KosYlKtEoRoOg5ohaMTqc18M5+sBGhAA9C3WU85bNlIonG4JwAfvGCYaNSgFjsNBu5asNYeIkmEKobDCcU9AH0y1DIxoioRrOASzBJ/btknkUcQtRtyLdWg8AKoI9AJjxwUmb2Xf3awKrOqB5zXef7rNJ+25NVFUh5AEQEQFohYSBD/nvgAlOG2hZPXnHFAqh4yZg+adGLIJeQzXMlVBCxznvDJ2quJVRaeROSAgHLTmUU2V/K33St04xav1xIySc8PTeO7iCdmv1vzCWLGK3JIR3jWB4/fGkoOhaBN9W18mZUMYHqsPNbMHCiZygRtlJRBdlqvLLJ22RZWTP3EF16hV+RNapo1g+N7caABt5KewMTWROmtvkpzPWkUC5Z16B5+Q2myJN3S+XD4TNZjmmyBnMeyI4yUrySqLLvB4YPk3rOBhsaEV1KvJxz+WLXA2GPeMOLlpoipbRX+8UQzSkyoZqG5cePnCnrqJSft9qMIdg3XFvTqPoAwC8K1Jra2HBFyIHGKLl1lIkt0Rn1Kaolr609tlsWvMkubncRbfTzQVyc+VkqNf177lchNEDoI9/sAi/AMDTtRRrr+lUrucHHXTQ36Xf/10HqS4BKvUAAAAASUVORK5CYII=",
+   "sizes": "192x192",
+   "type": "image/png"
+  }
+ ]
 }
