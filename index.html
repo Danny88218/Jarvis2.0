@@ -55,3 +55,76 @@ async function ask(q) {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
       body: JSON.stringify({
+        systemInstruction: {parts: [{text: 'You are Jarvis. Answer in one to three short, plain sentences with no formatting.'}]},
+        contents: [{parts: [{text: q}]}]
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message || r.status);
+    say(d.candidates[0].content.parts.map(p => p.text || '').join(''));
+  } catch (e) {
+    say('I could not get an answer. ' + e.message);
+  }
+}
+
+function answer(q) {
+  const now = new Date();
+  if (/\btime\b/.test(q)) return say('It is ' + now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}));
+  if (/\b(date|what day)\b/.test(q)) return say('Today is ' + now.toDateString());
+  if (/\bjoke\b/.test(q)) return say('Why did the computer get cold? It left its Windows open.');
+  const m = q.match(/(-?[\d.]+)\s*(plus|\+|minus|-|times|x|\*|divided by|\/)\s*(-?[\d.]+)/);
+  if (m) {
+    const a = +m[1], b = +m[3], op = m[2];
+    const r = /plus|\+/.test(op) ? a+b : /minus|-/.test(op) ? a-b : /times|x|\*/.test(op) ? a*b : a/b;
+    return say(Number.isFinite(r) ? 'The answer is ' + +r.toFixed(6) : 'I can’t work that out.');
+  }
+  if (/open youtube/.test(q)) return say('Here is YouTube.', 'https://youtube.com');
+  if (/^play /.test(q)) return say('Here is what I found.', 'https://youtube.com/results?search_query=' + encodeURIComponent(q.slice(5)));
+  ask(q);
+}
+
+function listen() {
+  if (on && !speaking) try { rec.start(); } catch (e) {}
+}
+
+function stop(msg) {
+  on = false; awakeUntil = 0;
+  try { rec.abort(); } catch (e) {}
+  $('b').textContent = 'Start Jarvis';
+  $('b').className = '';
+  $('status').textContent = msg;
+}
+
+$('b').onclick = () => {
+  if (!SR) return $('status').textContent = 'This browser can’t listen. Try Chrome.';
+  if (on) return stop('Stopped.');
+  if (!rec) {
+    rec = new SR();
+    rec.lang = 'en-US';
+    rec.onresult = e => {
+      let q = e.results[e.results.length-1][0].transcript.toLowerCase().trim();
+      $('heard').textContent = 'You said: ' + q;
+      const w = q.match(/\b(hey|hi|okay|ok) jarvis\b[,.!?]?/);
+      if (w) q = q.slice(w.index + w[0].length).trim();
+      else if (Date.now() > awakeUntil) return;
+      $('b').className = 'awake';
+      if (!q) { awakeUntil = Date.now() + 10000; return say('Yes?'); }
+      awakeUntil = 0;
+      answer(q.replace(/[?.!]+$/, ''));
+    };
+    rec.onerror = e => {
+      if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) stop('I can’t use the mic. Allow it in your browser settings.');
+    };
+    rec.onend = () => {
+      if (Date.now() > awakeUntil) $('b').className = '';
+      setTimeout(listen, 300);
+    };
+  }
+  on = true;
+  $('b').textContent = 'Listening';
+  $('status').textContent = 'Say “Hey Jarvis”. Tap again to stop.';
+  listen();
+};
+</script>
+</body>
+</html>
