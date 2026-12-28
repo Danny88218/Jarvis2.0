@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis</title>
+<style>
+body{margin:0;min-height:100vh;background:#081a2b;color:#e8f6ff;font:18px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;box-sizing:border-box;text-align:center}
+button{width:180px;height:180px;border-radius:50%;border:10px double #4fd1ff;background:#0d2a44;color:inherit;font:600 22px system-ui;cursor:pointer}
+button.awake{background:#4fd1ff;color:#081a2b}
+a{color:#4fd1ff}
+p{margin:0;max-width:30em}
+</style>
+</head>
+<body>
+<button id="b">Start Jarvis</button>
+<p id="status">Tap the circle, then say “Hey Jarvis”.</p>
+<p id="heard"></p>
+<p id="reply" aria-live="polite"></p>
+<p><a href="#" id="key">Add free AI key</a></p>
+<script>
+const $ = id => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec, on = false, speaking = false, awakeUntil = 0;
+
+function say(text, link) {
+  $('reply').textContent = text + ' ';
+  if (link) {
+    const a = document.createElement('a');
+    a.href = link; a.target = '_blank'; a.textContent = 'Open it';
+    $('reply').append(a);
+  }
+  speaking = true;
+  try { rec.abort(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text);
+  u.onend = u.onerror = () => { speaking = false; listen(); };
+  speechSynthesis.speak(u);
+}
+
+$('key').onclick = e => {
+  e.preventDefault();
+  const k = prompt('Paste your Gemini API key (saved only in this browser):');
+  if (k !== null) try { localStorage.setItem('gkey', k.trim()); $('status').textContent = 'Key saved. Say “Hey Jarvis” and ask anything.'; } catch (err) { $('status').textContent = 'Could not save the key.'; }
+};
+
+async function ask(q) {
+  let key = '';
+  try { key = localStorage.getItem('gkey') || ''; } catch (e) {}
+  if (!key) return say('Add your free AI key and I can answer that.', 'https://google.com/search?q=' + encodeURIComponent(q));
+  speaking = true;
+  try { rec.abort(); } catch (e) {}
+  $('reply').textContent = 'Thinking…';
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
+      body: JSON.stringify({
