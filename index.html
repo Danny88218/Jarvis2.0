@@ -60,7 +60,7 @@ async function ask(q) {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},
       body: JSON.stringify({
-                systemInstruction: {parts: [{text: 'You are Jarvis, a calm, witty British butler-style AI. Call the user sir. Answer in one to three short, plain sentences with no formatting.'}]},
+              systemInstruction: {parts: [{text: 'You are Jarvis, a warm, witty British assistant. Talk like a real person, using contractions. Call the user sir now and then. Reply in one short sentence unless asked for more.'}]},
         contents: [{parts: [{text: q}]}]
       })
     });
