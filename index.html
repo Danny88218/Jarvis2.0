@@ -36,7 +36,7 @@ function say(text, link) {
     const v = speechSynthesis.getVoices();
   u.voice = v.find(x => /en[-_]GB/i.test(x.lang) && /\bmale/i.test(x.name)) || v.find(x => /en[-_]GB/i.test(x.lang)) || null;
   u.lang = 'en-GB';
-  u.pitch = 0.85;
+    u.pitch = 1;
   u.rate = 1.05;
   u.onend = u.onerror = () => { speaking = false; listen(); };
   speechSynthesis.speak(u);
