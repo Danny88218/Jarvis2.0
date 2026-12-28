@@ -60,7 +60,7 @@ async function ask(q) {
         contents: [{parts: [{text: q}]}]
       })
     });
-            systemInstruction: {parts: [{text: 'You are Jarvis, a calm, witty British butler-style AI. Call the user sir. Answer in one to three short, plain sentences with no formatting.'}]},
+        const d = await r.json();
     if (!r.ok) throw new Error(d.error?.message || r.status);
     say(d.candidates[0].content.parts.map(p => p.text || '').join(''));
   } catch (e) {
