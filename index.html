@@ -33,7 +33,11 @@ function say(text, link) {
   speaking = true;
   try { rec.abort(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(text);
-          systemInstruction: {parts: [{text: 'You are Jarvis, a calm, witty British butler-style AI. Call the user sir. Answer in one to three short, plain sentences with no formatting.'}]},
+    const v = speechSynthesis.getVoices();
+  u.voice = v.find(x => /en[-_]GB/i.test(x.lang) && /\bmale/i.test(x.name)) || v.find(x => /en[-_]GB/i.test(x.lang)) || null;
+  u.lang = 'en-GB';
+  u.pitch = 0.85;
+  u.rate = 1.05;
   u.onend = u.onerror = () => { speaking = false; listen(); };
   speechSynthesis.speak(u);
 }
